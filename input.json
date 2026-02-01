@@ -1,0 +1,10 @@
+{
+  "candidate_id": "CAND_101",
+  "interview_log": [
+    { "question_id": 1, "correct": true,  "response_time": 32 },
+    { "question_id": 2, "correct": true,  "response_time": 68 },
+    { "question_id": 3, "correct": false, "response_time": 45 },
+    { "question_id": 4, "correct": false, "response_time": 38 },
+    { "question_id": 5, "correct": false, "response_time": 42 }
+  ]
+}

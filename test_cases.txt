@@ -1,0 +1,122 @@
+INTERVIEW SIMULATION ENGINE – TEST CASES
+======================================
+
+--------------------------------------------------
+TEST CASE 1: Normal Interview Flow
+--------------------------------------------------
+Input:
+[
+  {"question_id": 1, "correct": true,  "response_time": 30},
+  {"question_id": 2, "correct": true,  "response_time": 45},
+  {"question_id": 3, "correct": false, "response_time": 40}
+]
+
+Expected Behavior:
+- Interview continues till end
+- No early termination
+- Final score > 0
+- Readiness level depends on score
+
+--------------------------------------------------
+TEST CASE 2: Early Termination due to Wrong Answers
+--------------------------------------------------
+Input:
+[
+  {"question_id": 1, "correct": false, "response_time": 30},
+  {"question_id": 2, "correct": false, "response_time": 35},
+  {"question_id": 3, "correct": false, "response_time": 40}
+]
+
+Expected Behavior:
+- Interview terminates early
+- Termination reason: Too many consecutive wrong answers
+- terminated_early = true
+
+--------------------------------------------------
+TEST CASE 3: Early Termination due to Time Limit
+--------------------------------------------------
+Input:
+[
+  {"question_id": 1, "correct": true,  "response_time": 300},
+  {"question_id": 2, "correct": true,  "response_time": 320}
+]
+
+Expected Behavior:
+- Total time exceeds 600 seconds
+- Interview terminates early
+- Termination reason: Time limit exceeded
+
+--------------------------------------------------
+TEST CASE 4: Slow Response Penalty
+--------------------------------------------------
+Input:
+[
+  {"question_id": 1, "correct": true, "response_time": 75}
+]
+
+Expected Behavior:
+- Correct answer (+10)
+- Slow response penalty applied (-2)
+- Net score = 8
+
+--------------------------------------------------
+TEST CASE 5: Empty Interview Log
+--------------------------------------------------
+Input:
+[]
+
+Expected Behavior:
+- Interview does not start
+- Final score = 0
+- terminated_early = true
+- Termination reason: Empty interview log
+
+--------------------------------------------------
+TEST CASE 6: Invalid Input (Negative Response Time)
+--------------------------------------------------
+Input:
+[
+  {"question_id": 1, "correct": true, "response_time": -10}
+]
+
+Expected Behavior:
+- System raises ValueError
+- Input validation failure
+
+--------------------------------------------------
+TEST CASE 7: Invalid Input (Missing Field)
+--------------------------------------------------
+Input:
+[
+  {"question_id": 1, "response_time": 30}
+]
+
+Expected Behavior:
+- System raises ValueError
+- Missing required field 'correct'
+
+--------------------------------------------------
+TEST CASE 8: Score Boundary Check
+--------------------------------------------------
+Input:
+[
+  {"question_id": 1, "correct": true, "response_time": 10},
+  {"question_id": 2, "correct": true, "response_time": 10},
+  {"question_id": 3, "correct": true, "response_time": 10},
+  {"question_id": 4, "correct": true, "response_time": 10},
+  {"question_id": 5, "correct": true, "response_time": 10},
+  {"question_id": 6, "correct": true, "response_time": 10},
+  {"question_id": 7, "correct": true, "response_time": 10},
+  {"question_id": 8, "correct": true, "response_time": 10},
+  {"question_id": 9, "correct": true, "response_time": 10},
+  {"question_id": 10,"correct": true, "response_time": 10}
+]
+
+Expected Behavior:
+- Score capped at 100
+- Readiness level = Interview Ready
+
+--------------------------------------------------
+END OF TEST CASES
+--------------------------------------------------
+
